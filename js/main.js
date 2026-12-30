@@ -137,6 +137,11 @@ animatedSections.forEach((section) => {
    FAQ SMOOTH CLOSE
 ======================================== */
 
+
+/* ========================================
+   FAQ ACCORDION
+======================================== */
+
 const faqItems = document.querySelectorAll(".faq-item");
 
 faqItems.forEach((item) => {
@@ -145,27 +150,44 @@ faqItems.forEach((item) => {
 
     summary.addEventListener("click", (event) => {
 
-        if (!item.open) {
+        // Close the current item
+        if (item.open) {
+
+            event.preventDefault();
+
+            item.classList.add("is-closing");
+
+            const answer = item.querySelector(".faq-answer");
+
+            answer.addEventListener("transitionend", () => {
+
+                item.open = false;
+                item.classList.remove("is-closing");
+
+            }, { once: true });
+
             return;
         }
 
-        event.preventDefault();
+        // Close all other open items
+        faqItems.forEach((otherItem) => {
 
-        item.classList.add("is-closing");
+            if (otherItem === item || !otherItem.open) {
+                return;
+            }
 
-        const answer = item.querySelector(".faq-answer");
+            otherItem.classList.add("is-closing");
 
-        answer.addEventListener(
-            "transitionend",
-            () => {
+            const answer = otherItem.querySelector(".faq-answer");
 
-                item.open = false;
+            answer.addEventListener("transitionend", () => {
 
-                item.classList.remove("is-closing");
+                otherItem.open = false;
+                otherItem.classList.remove("is-closing");
 
-            },
-            { once: true }
-        );
+            }, { once: true });
+
+        });
 
     });
 
